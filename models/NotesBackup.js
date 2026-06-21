@@ -41,7 +41,6 @@ NotesBackupSchema.pre('deleteOne', {query: true, document: false}, async functio
         };
 
         console.log(res);
-
         // Create the backup entry
         // Note: We use the string name 'note' 
         await mongoose.model('notes').create(res);

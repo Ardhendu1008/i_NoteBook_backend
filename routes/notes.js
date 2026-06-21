@@ -66,7 +66,8 @@ router.put('/updatenotes/:id', fetchUser, async (req, res) => {
 router.delete('/deletenotes/:id', fetchUser, async (req, res) => {
     try {
         // 1. Find the note to verify ownership
-        let note = await Notes.findById(req.params.id);
+        const note = await Notes.findById(req.params.id);
+        console.log("notes vslue :", note);
 
         if (!note) {
             return res.status(404).send("Not Found");
@@ -76,7 +77,7 @@ router.delete('/deletenotes/:id', fetchUser, async (req, res) => {
         }
 
         // 2. Trigger the pre-hook by using deleteOne on the model with _id
-        note = await Notes.deleteOne({ _id: req.params.id });
+        const delNote = await Notes.deleteOne({ _id: req.params.id });
         res.send({ note: note, message: "Note deleted successfully" });
     } catch (err) {
         console.error(error.message);

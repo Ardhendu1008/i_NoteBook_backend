@@ -39,7 +39,7 @@ NotesSchema.pre('deleteOne', { query: true, document: false }, async function ()
         // Create the backup entry
         // Note: We use the string name 'NotesBackup' 
         await mongoose.model('NotesBackup').create(data);
-        console.log(`Note "${doc.title}" archived successfully.`);
+        console.log(`Note "${doc.title}" deleted successfully.`);
       } catch (err) {
         console.log(err);
       }
